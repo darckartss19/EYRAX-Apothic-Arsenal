@@ -49,11 +49,11 @@ Simply Tooltips 0.1.5. La prueba en cliente de Simply More 1.3.0-alpha5 con
 esa misma versión de Simply Tooltips pasó. Integrated Simply Swords 1.4.0 también cerró el
 juego al dibujar su pestaña creativa sin el arma silver/cutlass registrada.
 El perfil base mantiene ambos desactivados. En un perfil aparte, Integrated
-Simply Swords cargó el mundo con las armas de plata habilitadas
+Simply Swords superó la prueba en el inventario creativo con las armas de plata habilitadas
 (`silver.json5`, `"ENABLED": "TRUE"`).
 
 Knaves’ Needs 3.1.0-beta.1 arrancó en CurseForge con The Undergarden 0.9.6
-y registró sus armas. Queda pendiente comprobarlas en el inventario creativo.
+y pasó la prueba de sus armas en el inventario creativo.
 
 ## Pruebas de la versión 0.2.0
 
