@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'com.eyrax.apothicarsenal'
-version = '0.3.0'
+version = '0.4.0'
 base { archivesName = 'EYRAX-Apothic-Arsenal' }
 java { toolchain.languageVersion = JavaLanguageVersion.of(21); withSourcesJar() }
 
@@ -53,8 +53,8 @@ dependencies {
     gameTestImplementation 'dev.architectury:architectury-neoforge:13.0.11'
     gameTestImplementation 'maven.modrinth:simply-tooltips:Zb6dytvm'
     implementation 'dev.shadowsoffire:Placebo:1.21.1-9.9.2'
-    implementation 'dev.shadowsoffire:ApothicAttributes:1.21.1-2.10.0'
-    implementation 'dev.shadowsoffire:Apotheosis:1.21.1-8.8.0'
+    implementation 'dev.shadowsoffire:ApothicAttributes:1.21.1-2.11.0'
+    implementation 'dev.shadowsoffire:Apotheosis:1.21.1-8.9.0'
     // Tags are the read-only compatibility surface; no dependency on weapon implementation classes.
     runtimeOnly 'maven.modrinth:simply-swords:nS0Yahr5'
     runtimeOnly 'dev.architectury:architectury-neoforge:13.0.11'

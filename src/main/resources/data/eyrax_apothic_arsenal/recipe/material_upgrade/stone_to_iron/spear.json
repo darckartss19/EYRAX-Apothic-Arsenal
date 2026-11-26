@@ -1,0 +1,21 @@
+{
+  "type": "eyrax_apothic_arsenal:material_upgrade",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sticknstone"
+    }
+  ],
+  "template": {
+    "item": "eyrax_apothic_arsenal:material_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "sticknstone:stone_spear"
+  },
+  "addition": {
+    "item": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "simplyswords:iron_spear"
+  }
+}

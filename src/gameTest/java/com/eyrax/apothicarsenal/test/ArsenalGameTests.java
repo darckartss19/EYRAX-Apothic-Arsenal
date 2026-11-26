@@ -11,6 +11,11 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Item;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.neoforged.fml.ModList;
 import net.minecraft.world.item.crafting.SmithingRecipeInput;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -89,6 +94,51 @@ public class ArsenalGameTests {
         return GemRegistry.INSTANCE.getValues().stream()
             .filter(g -> g.getBonus(Apoth.LootCategories.MELEE_WEAPON, Purity.PERFECT).isPresent())
             .findFirst().orElseThrow().toStack(Purity.PERFECT);
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void materialUpgradesPreserveEquipment(GameTestHelper helper) {
+        var template = BuiltInRegistries.ITEM.get(ResourceLocation.parse(
+            "eyrax_apothic_arsenal:material_upgrade_smithing_template"));
+        int checked = checkMaterialUpgrades(helper, template, "simplyswords", "iron", "gold", Items.GOLD_INGOT);
+        checked += checkMaterialUpgrades(helper, template, "simplyswords", "gold", "diamond", Items.DIAMOND);
+        if (ModList.get().isLoaded("sticknstone")) {
+            checked += checkMaterialUpgrades(helper, template, "sticknstone", "stone", "iron", Items.IRON_INGOT);
+        }
+        LogUtils.getLogger().info("[Arsenal GameTest] Verified {} material upgrade recipes", checked);
+        helper.succeed();
+    }
+
+    private static int checkMaterialUpgrades(GameTestHelper helper, Item template, String inputNamespace,
+            String from, String to, Item material) {
+        int checked = 0;
+        var level = helper.getLevel();
+        for (var id : BuiltInRegistries.ITEM.keySet()) {
+            if (!id.getNamespace().equals(inputNamespace) || !id.getPath().startsWith(from + "_")) continue;
+            String family = id.getPath().substring(from.length() + 1);
+            var output = weapon(to + "_" + family);
+            if (output.isEmpty()) continue;
+            var stack = new ItemStack(BuiltInRegistries.ITEM.get(id));
+            stack.set(DataComponents.CUSTOM_NAME, Component.literal("Material upgrade test"));
+            stack.setDamageValue(stack.getMaxDamage() - 1);
+            var context = GenContext.standalone(RandomSource.create(42), WorldTier.PINNACLE, 0, level, BlockPos.ZERO);
+            var rarity = RarityRegistry.INSTANCE.getValues().iterator().next();
+            var affixed = LootController.createLootItem(stack, rarity, context);
+            SocketHelper.setSockets(affixed, 1);
+            var socketed = SocketHelper.socketGemInItem(affixed, meleeGem());
+            var input = new SmithingRecipeInput(new ItemStack(template), socketed, new ItemStack(material));
+            var recipe = level.getRecipeManager().getRecipeFor(RecipeType.SMITHING, input, level).orElseThrow();
+            var upgraded = recipe.value().assemble(input, level.registryAccess());
+            helper.assertTrue(upgraded.is(output.getItem()), "Wrong upgrade output for " + id);
+            helper.assertTrue(upgraded.getDamageValue() == 0, "Upgrade did not repair " + id);
+            helper.assertTrue(socketed.getHoverName().equals(upgraded.getHoverName()), "Name lost for " + id);
+            helper.assertTrue(socketed.get(Apoth.Components.AFFIXES).equals(upgraded.get(Apoth.Components.AFFIXES)),
+                "Affixes lost for " + id);
+            helper.assertTrue(SocketHelper.getGems(upgraded).streamValidGems().count() == 1, "Socketed gem lost for " + id);
+            checked++;
+        }
+        helper.assertTrue(checked == 15, "Expected 15 " + from + " to " + to + " upgrades, found " + checked);
+        return checked;
     }
 
     @GameTest(template = "empty", timeoutTicks = 200)

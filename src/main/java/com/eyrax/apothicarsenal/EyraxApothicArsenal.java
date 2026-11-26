@@ -1,9 +1,18 @@
 package com.eyrax.apothicarsenal;
 
 import com.eyrax.apothicarsenal.compat.ApotheosisCompat;
+import com.eyrax.apothicarsenal.recipe.MaterialUpgradeRecipe.MaterialUpgradeSerializer;
 import com.eyrax.apothicarsenal.weapon.*;
 import com.mojang.logging.LogUtils;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredItem;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.ModContainer;
@@ -23,8 +32,19 @@ public final class EyraxApothicArsenal {
     public static final String MOD_ID = "eyrax_apothic_arsenal";
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final String PREFIX = "[EYRAX Apothic Arsenal] ";
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
+    private static final DeferredItem<Item> MATERIAL_UPGRADE = ITEMS.registerSimpleItem("material_upgrade_smithing_template");
+    private static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
+        DeferredRegister.create(Registries.RECIPE_SERIALIZER, MOD_ID);
 
-    public EyraxApothicArsenal(ModContainer container) {
+    static {
+        RECIPE_SERIALIZERS.register("material_upgrade", () -> MaterialUpgradeSerializer.INSTANCE);
+    }
+
+    public EyraxApothicArsenal(IEventBus modBus, ModContainer container) {
+        ITEMS.register(modBus);
+        RECIPE_SERIALIZERS.register(modBus);
+        modBus.addListener(this::addCreativeItems);
         container.registerConfig(ModConfig.Type.SERVER, ArsenalConfig.SPEC);
         NeoForge.EVENT_BUS.addListener(ArsenalCommands::register);
         NeoForge.EVENT_BUS.addListener(SocketingPolicy::onCanSocket);
@@ -32,6 +52,12 @@ public final class EyraxApothicArsenal {
         if (ModList.get().isLoaded("apotheosis")) LOGGER.info(PREFIX + "Apotheosis detected.");
         NeoForge.EVENT_BUS.addListener(this::onServerStarted);
         NeoForge.EVENT_BUS.addListener(this::onDataMapsUpdated);
+    }
+
+    private void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey().equals(CreativeModeTabs.TOOLS_AND_UTILITIES)) {
+            event.accept(MATERIAL_UPGRADE.get());
+        }
     }
 
     private void onServerStarted(ServerStartedEvent event) { diagnose(); }

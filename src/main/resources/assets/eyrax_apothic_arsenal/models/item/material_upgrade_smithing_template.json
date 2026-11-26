@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eyrax_apothic_arsenal:item/material_upgrade_smithing_template"
+  }
+}

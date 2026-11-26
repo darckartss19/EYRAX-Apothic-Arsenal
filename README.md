@@ -1,7 +1,7 @@
-# EYRAX Apothic Arsenal — Fase 2: compatibilidad y diagnóstico
+# EYRAX Apothic Arsenal 0.4.0 — Fase 2: compatibilidad y diagnóstico
 
 Addon independiente para Minecraft 1.21.1, NeoForge 21.1.248 y Java 21.
-Mod ID: `eyrax_apothic_arsenal`. Versión: `0.2.0`.
+Mod ID: `eyrax_apothic_arsenal`. Versión: `0.4.0`.
 
 Reconoce armas de Simply Swords, clasifica familia/grupo/tier y las vincula a
 `apotheosis:melee_weapon` mediante el data map oficial de Apotheosis.
@@ -13,7 +13,49 @@ No modifica componentes, implícitos, sockets ni archivos de los otros mods.
 Runic y Unique tienen políticas de inserción configurables, sin restricciones adicionales
 por defecto. Esta entrega no establece un balance definitivo ni introduce afijos propios.
 
-## Resultado de las pruebas reales
+## Mejoras de material en herrería
+
+Fabrica la plantilla de mejora de material con un papel y una pepita de hierro.
+En la mesa de herrería, coloca la plantilla, el arma y el material de destino.
+La receta consume la plantilla y el material, repara el arma y conserva sus
+componentes, incluidos los afijos y las gemas de Apotheosis.
+
+| Arma base | Material | Resultado |
+|---|---|---|
+| Piedra de Stick n’ Stone | Lingote de hierro | Arma de hierro de Simply Swords |
+| Hierro | Lingote de oro | Arma de oro |
+| Oro | Diamante | Arma de diamante |
+
+Hay recetas para las 15 familias estándar. Las recetas de piedra se cargan
+cuando está instalado Stick n’ Stone.
+
+## Complementos compatibles
+
+Con Apotheosis 8.9.0 y Apothic Attributes 2.11.0, las pruebas en servidor
+verificaron que se puede insertar una gema compatible en las armas probadas.
+Estos complementos son opcionales.
+
+| Complemento | Versión probada | Armas comprobadas |
+|---|---|---:|
+| Simply More | 1.2.3 | 130 |
+| Stick n’ Stone | 1.1.0 | 30 |
+| Simply Bows | 0.1.4 | 7 |
+| Simply Swords: Cataclysm | 1.0.2 con Cataclysm 3.33 | 75 |
+| Integrated Simply Swords | 1.4.0 con Born in Chaos 1.7.6 | 15 |
+| Metal Swords | 1.1.0 | 45 |
+
+En el cliente, Simply More 1.2.3 cerró el juego al dibujar un tooltip con
+Simply Tooltips 0.1.5. La prueba en cliente de Simply More 1.3.0-alpha5 con
+esa misma versión de Simply Tooltips pasó. Integrated Simply Swords 1.4.0 también cerró el
+juego al dibujar su pestaña creativa sin el arma silver/cutlass registrada.
+El perfil base mantiene ambos desactivados. En un perfil aparte, Integrated
+Simply Swords cargó el mundo con las armas de plata habilitadas
+(`silver.json5`, `"ENABLED": "TRUE"`).
+
+Knaves’ Needs 3.1.0-beta.1 arrancó en CurseForge con The Undergarden 0.9.6
+y registró sus armas. Queda pendiente comprobarlas en el inventario creativo.
+
+## Pruebas de la versión 0.2.0
 
 `build runGameTestServer`: **BUILD SUCCESSFUL**, 6 pruebas unitarias y 4 GameTests aprobados.
 Servidor NeoForge 21.1.248 con los mods reales, aislado dentro de `work/gametest`.
@@ -33,7 +75,7 @@ combate, animaciones, el pack completo del usuario ni conexión de un cliente re
 
 ## Diagnosticar una gema rechazada
 
-Instala el JAR 0.2.0 sustituyendo la versión anterior, en cliente y servidor.
+Instala el JAR de Arsenal sustituyendo la versión anterior, en cliente y servidor.
 Sostén el arma en la mano principal y la gema de Apotheosis en la secundaria y ejecuta:
 
 ```text
@@ -90,7 +132,7 @@ Gradle Wrapper 9.4.1 y ModDevGradle 2.0.141. No requiere compilar los otros mods
 descargar JAR manualmente. Los tags ya están incluidos; Python/javap solo se necesitan
 para regenerar el inventario de desarrollo.
 
-Resultado: `build/libs/EYRAX-Apothic-Arsenal-0.2.0.jar`.
+Resultado: `build/libs/EYRAX-Apothic-Arsenal-0.4.0.jar`.
 El archivo `-sources.jar` contiene fuentes, no es el mod instalable.
 
 ## Dependencias verificadas
@@ -98,18 +140,18 @@ El archivo `-sources.jar` contiene fuentes, no es el mod instalable.
 | Mod | Versión fijada para desarrollo | Motivo |
 |---|---|---|
 | NeoForge | 21.1.248 | Loader |
-| Apotheosis | 1.21.1-8.8.0 | Afijos, rarezas, gemas, reforja |
-| Apothic Attributes | 1.21.1-2.10.0 | Dependencia requerida de Apotheosis |
+| Apotheosis | 1.21.1-8.9.0 | Afijos, rarezas, gemas, reforja |
+| Apothic Attributes | 1.21.1-2.11.0 | Dependencia requerida de Apotheosis |
 | Placebo | 1.21.1-9.9.2 | Dependencia requerida de Apotheosis/Attributes |
 | Simply Swords | NeoForge 1.70.2-1.21.1 | Armas; versión Modrinth `nS0Yahr5` |
 | Architectury | NeoForge 13.0.11 | Requerido por Simply Swords |
 | Fzzy Config | 0.7.6+1.21+neoforge | Requerido por Simply Swords |
 | Kotlin for Forge | 5.12.0 | Requerido por Fzzy Config; incluye sus bibliotecas |
 | Simply Tooltips | 0.1.5 | Requerido por Simply Swords en cliente |
-| Patchouli | 1.21-87-NEOFORGE | Incluido en desarrollo para el libro; no figura como dependencia obligatoria en el TOML de Apotheosis 8.8.0 |
+| Patchouli | 1.21-87-NEOFORGE | Incluido en desarrollo para el libro; no figura como dependencia obligatoria en el TOML de Apotheosis 8.9.0 |
 
 Apothic Enchanting, Apothic Spawners, Curios y Gateways son **opcionales** según el
-TOML del JAR de Apotheosis 8.8.0. No se exige instalar el conjunto completo de Apothic.
+TOML del JAR de Apotheosis 8.9.0. No se exige instalar el conjunto completo de Apothic.
 No se incluyen JAR de terceros dentro del addon ni del ZIP de fuentes.
 
 Se exige Apotheosis 8.8.x y Simply Swords 1.70.2 hasta antes de 1.71; versiones

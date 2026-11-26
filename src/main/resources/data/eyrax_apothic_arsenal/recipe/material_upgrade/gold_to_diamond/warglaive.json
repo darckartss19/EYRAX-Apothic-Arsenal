@@ -1,0 +1,15 @@
+{
+  "type": "eyrax_apothic_arsenal:material_upgrade",
+  "template": {
+    "item": "eyrax_apothic_arsenal:material_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "simplyswords:gold_warglaive"
+  },
+  "addition": {
+    "item": "minecraft:diamond"
+  },
+  "result": {
+    "id": "simplyswords:diamond_warglaive"
+  }
+}

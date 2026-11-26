@@ -26,7 +26,7 @@ side="BOTH"
 [[dependencies.eyrax_apothic_arsenal]]
 modId="apotheosis"
 type="required"
-versionRange="[8.8.0,8.9.0)"
+versionRange="[8.8.0,8.10.0)"
 ordering="AFTER"
 side="BOTH"
 
